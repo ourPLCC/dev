@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@stoney'
 created_date: '2026-10-13 13:54'
-updated_date: '2026-10-29 20:27'
+updated_date: '2026-10-29 22:32'
 labels: []
 dependencies:
   - CR-1024
@@ -39,4 +39,6 @@ Nobody can push from inside languages-ng's devcontainer, so every push happens o
 2026-10-13: AC 6 narrowed from the full Verification checklist on three hosts to a smoke test, by the maintainer's decision; CR-1027 runs the full checklist.
 
 2026-10-29: brainstormed; straight port of plcc-ng branch cr-1027-push-from-devcontainer (PR #338). Also ports bin/install/backlog.bash (spec's version check needs it). Tests go in bin/tests/ in this repo's style. Re-check against #338 before the cutover; smoke test (AC 6) runs after it.
+
+2026-10-29: implemented on languages-ng branch cr-1028-push-from-devcontainer, 5 commits (a0bfe56..2acc00b), unpushed; bin/test.bash 214/214; new tests also pass as root. Scripts byte-identical to plcc-ng FETCH_HEAD. Whole-branch review: no Critical/Important. Deferred minors: commit bodies lack 'Part of CR-1028.'; CONTRIBUTING's bin/push.bash should say dev's; org-guide #working-in-a-devcontainer anchor lands with dev's step-3 PR; lock test's wait loop is unbounded (copied from plcc-ng). Next: re-diff against PR #338 before the cutover; merge in the cutover after dev's step 3; smoke test (AC 6) after.
 <!-- SECTION:NOTES:END -->
