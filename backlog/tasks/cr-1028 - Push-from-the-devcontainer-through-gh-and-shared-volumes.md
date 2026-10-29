@@ -1,10 +1,11 @@
 ---
 id: CR-1028
 title: Push from the devcontainer through gh and shared volumes
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@stoney'
 created_date: '2026-10-13 13:54'
-updated_date: '2026-10-13 20:37'
+updated_date: '2026-10-29 20:27'
 labels: []
 dependencies:
   - CR-1024
@@ -36,4 +37,6 @@ Nobody can push from inside languages-ng's devcontainer, so every push happens o
 
 <!-- SECTION:NOTES:BEGIN -->
 2026-10-13: AC 6 narrowed from the full Verification checklist on three hosts to a smoke test, by the maintainer's decision; CR-1027 runs the full checklist.
+
+2026-10-29: brainstormed; straight port of plcc-ng branch cr-1027-push-from-devcontainer (PR #338). Also ports bin/install/backlog.bash (spec's version check needs it). Tests go in bin/tests/ in this repo's style. Re-check against #338 before the cutover; smoke test (AC 6) runs after it.
 <!-- SECTION:NOTES:END -->
