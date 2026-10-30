@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@stoney'
 created_date: '2026-10-13 13:54'
-updated_date: '2026-10-28 19:57'
+updated_date: '2026-10-30 12:21'
 labels: []
 dependencies:
   - CR-1021
@@ -98,4 +98,6 @@ For review at close: the Verification asymmetry. Only plcc-ng runs the full chec
 2026-10-28: OAuth correction pushed on dev PR #15 (fad78d0): spec 'Tokens' keeps OAuth app access restricted with GCM the only app approved for pushing; spec 'Migration' and dev CONTRIBUTING 'Moving from the host clone' gain step 6 (host pushes over HTTPS through GCM, erase stale tokens with git credential reject, SSH remotes to HTTPS, key out of the agent). The org owner still has to grant GCM, at the maintainer's own migration.
 
 2026-10-28: fixed four deferred minors on the branch, unpushed: abb9bc48 (backlog.bash --check succeeds when backlog --version fails; test added, 9/9 pass) and 939852e6 (CONTRIBUTING: rerun backlog.bash after an offline clone; Codespace uses GitHub's token; dev fast-forwarded only as a clean checkout of main). Still deferred for triage at close: a clone killed mid-checkout passes as complete; a hanging fetch holds the shared lock until TCP timeout.
+
+2026-10-30, from CR-1028's review: CONTRIBUTING.md's 'pushing tracker changes with bin/push.bash' reads as a script in this repo; say dev's bin/push.bash. languages-ng (CR-1028) made this change.
 <!-- SECTION:NOTES:END -->
