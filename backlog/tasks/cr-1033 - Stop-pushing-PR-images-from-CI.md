@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@stoney'
 created_date: '2026-12-18 20:46'
-updated_date: '2026-12-18 20:46'
+updated_date: '2026-12-18 20:47'
 labels: []
 dependencies: []
 type: chore
@@ -26,3 +26,9 @@ CI builds both images for every PR and pushes them to ghcr as :pr-N. The build j
 - [ ] #3 The docs no longer offer :pr-N images, and say how to build and try a PR's image locally
 - [ ] #4 The existing :pr-N tags are deleted from both image packages
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-18: on plcc-ng-devcontainer branch cr-1033-stop-pushing-pr-images (off origin/main a73966c), uncommitted: ci.yml's build job drops packages: write, the ghcr login, and the push, and builds with build-and-test.sh's default :dev tag; the comment job is gone (ruleset requires only ci-gate, checked through the rules API). Maintainer guide's 'Testing a PR build' now says to build locally; its tag-cleanup section drops pr-{N}. CONTRIBUTING's 'Making a change' updated. The merged central-tracker spec still mentions pr-{N} images; frozen, left as is. actionlint not run (pulling its image was blocked by the permission check). No spec: the ACs settle what to build. Next: verify the docs' devcontainer exec claim with a local build, commit, then the maintainer pushes from the host (workflow change) and deletes the :pr-N tags (AC 4) in ghcr's web UI.
+<!-- SECTION:NOTES:END -->
