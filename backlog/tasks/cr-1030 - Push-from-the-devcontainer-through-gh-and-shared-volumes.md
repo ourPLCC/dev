@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@stoney'
 created_date: '2026-10-13 13:54'
-updated_date: '2026-12-18 20:32'
+updated_date: '2026-12-18 20:37'
 labels: []
 dependencies:
   - CR-1026
@@ -31,6 +31,7 @@ Nobody can push from inside plcc-ng-devcontainer's devcontainer, so every push h
 - [ ] #4 .gitattributes starts with * text=auto eol=lf
 - [ ] #5 CONTRIBUTING.md describes the volumes in place of the ../dev clone
 - [ ] #6 In a rebuilt local container, a smoke test passes: push a branch and open a PR with gh, list CRs with backlog task list, push a tracker change with bin/push.bash, and see a direct push to main rejected. The full Verification checklist runs only for plcc-ng, in CR-1027, since this repo's devcontainer changes copy plcc-ng's.
+- [ ] #7 In a Codespace on this repo, a workflow pushed on a branch cannot push to the published ghcr packages (devcontainers/plcc-ng, devcontainers/plcc-ng-full, features/plcc-ng); if GitHub offers no way to stop it, CONTRIBUTING.md tells contributors not to run agents in a Codespace on this repo, and says why
 <!-- AC:END -->
 
 ## Implementation Notes
