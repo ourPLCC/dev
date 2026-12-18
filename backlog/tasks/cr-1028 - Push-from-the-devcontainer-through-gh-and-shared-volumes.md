@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@stoney'
 created_date: '2026-10-13 13:54'
-updated_date: '2026-12-18 20:16'
+updated_date: '2026-12-18 20:29'
 labels: []
 dependencies:
   - CR-1024
@@ -47,4 +47,6 @@ Nobody can push from inside languages-ng's devcontainer, so every push happens o
 Copilot review on the PR found two defects in the devcontainer setup copied from plcc-ng (CR-1027): GitHub SSH remotes could not fetch or push with no SSH agent (gh's helper answers only HTTPS), and a failed shared clone failed postCreateCommand, which also skips postStart and postAttach. Both fixed on languages-ng branch cr-1028-push-from-devcontainer in d2fa76b (url.https://github.com/.insteadOf for git@github.com: and ssh://git@github.com/; clone failure now warns and skips backlog). plcc-ng likely has both; check under CR-1027 or a new CR.
 
 2026-12-18, from CR-1029's review: bats.bash leads postCreateCommand's && chain, so an offline first build fails postCreateCommand and skips postStart/postAttach (including the SSH socket removal). plcc-ng-demo fixed it in 6473bee1 (warn and continue); port that here.
+
+2026-12-18: ported plcc-ng-demo's 6473bee1 as 9acec65 on cr-1028-push-from-devcontainer: a failed bats install now warns and postCreateCommand goes on.
 <!-- SECTION:NOTES:END -->
