@@ -5,9 +5,10 @@ status: In Progress
 assignee:
   - '@stoney'
 created_date: '2026-12-18 20:46'
-updated_date: '2026-12-18 21:05'
+updated_date: '2026-12-18 21:08'
 labels: []
-dependencies: []
+dependencies:
+  - CR-1034
 type: chore
 project: plcc-ng-devcontainer
 ordinal: 25000
