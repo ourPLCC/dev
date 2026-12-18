@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@stoney'
 created_date: '2026-10-13 13:54'
-updated_date: '2026-10-30 12:21'
+updated_date: '2026-12-18 19:36'
 labels: []
 dependencies:
   - CR-1021
@@ -100,4 +100,6 @@ For review at close: the Verification asymmetry. Only plcc-ng runs the full chec
 2026-10-28: fixed four deferred minors on the branch, unpushed: abb9bc48 (backlog.bash --check succeeds when backlog --version fails; test added, 9/9 pass) and 939852e6 (CONTRIBUTING: rerun backlog.bash after an offline clone; Codespace uses GitHub's token; dev fast-forwarded only as a clean checkout of main). Still deferred for triage at close: a clone killed mid-checkout passes as complete; a hanging fetch holds the shared lock until TCP timeout.
 
 2026-10-30, from CR-1028's review: CONTRIBUTING.md's 'pushing tracker changes with bin/push.bash' reads as a script in this repo; say dev's bin/push.bash. languages-ng (CR-1028) made this change.
+
+2026-12-18: ported languages-ng's d2fa76b (CR-1028) to plcc-ng: GitHub SSH remotes rewritten to HTTPS via url.insteadOf, and a failed shared clone now warns and skips backlog instead of failing postCreateCommand. Commit on cr-1027-push-from-devcontainer, not yet pushed (gh missing until the container is rebuilt). Verified both SSH URL forms resolve with git ls-remote; a rebuilt container is still needed to exercise it end to end.
 <!-- SECTION:NOTES:END -->
