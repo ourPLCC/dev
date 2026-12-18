@@ -8,6 +8,8 @@ created_date: '2026-10-13 13:54'
 updated_date: '2026-12-18 20:46'
 labels: []
 dependencies:
+  - CR-1026
+  - CR-1027
   - CR-1033
 references:
   - ../../dev-docs/specs/2026-10-13-devcontainer-permissions-design.md
