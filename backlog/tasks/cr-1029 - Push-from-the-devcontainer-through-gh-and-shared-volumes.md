@@ -40,4 +40,6 @@ Nobody can push from inside plcc-ng-demo's devcontainer, so every push happens o
 2026-10-13: AC 7 narrowed from the full Verification checklist on three hosts to a smoke test, by the maintainer's decision; CR-1027 runs the full checklist.
 
 AC 1 met by CR-1031's work (2026-10-13): plcc-ng-demo's main ruleset requires a PR and blocks force-push and deletion, and its tags ruleset blocks creation, update, and deletion; an org owner's direct push to main and tag push were both rejected.
+
+2026-12-18: started on plcc-ng-demo branch cr-1029-push-from-devcontainer (off main 6b678c3, no commits yet). Surveyed plcc-ng's cr-1027 (a66c866f) and languages-ng's cr-1028 (d2fa76b2): shared-clones.bash and backlog.bash are byte-identical between them; claude-imports.bash already matches both. plcc-ng-demo has no tests, no bats, no CI, and no .gitattributes, so where tests go is the open decision. Next: maintainer approves the adaptation plan, then implement test-first.
 <!-- SECTION:NOTES:END -->
