@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@stoney'
 created_date: '2026-10-13 13:54'
-updated_date: '2026-12-18 19:44'
+updated_date: '2026-12-18 20:00'
 labels: []
 dependencies:
   - CR-1027
@@ -42,4 +42,10 @@ Nobody can push from inside plcc-ng-demo's devcontainer, so every push happens o
 AC 1 met by CR-1031's work (2026-10-13): plcc-ng-demo's main ruleset requires a PR and blocks force-push and deletion, and its tags ruleset blocks creation, update, and deletion; an org owner's direct push to main and tag push were both rejected.
 
 2026-12-18: started on plcc-ng-demo branch cr-1029-push-from-devcontainer (off main 6b678c3, no commits yet). Surveyed plcc-ng's cr-1027 (a66c866f) and languages-ng's cr-1028 (d2fa76b2): shared-clones.bash and backlog.bash are byte-identical between them; claude-imports.bash already matches both. plcc-ng-demo has no tests, no bats, no CI, and no .gitattributes, so where tests go is the open decision. Next: maintainer approves the adaptation plan, then implement test-first.
+
+2026-12-18: implemented on plcc-ng-demo branch cr-1029-push-from-devcontainer, 6 commits (fe1ec30e..6473bee1), unpushed. Maintainer chose option A for tests: this repo had none, so added bin/install/bats.bash (bats 1.11.0, as languages-ng), bin/test.bash, and bin/tests/ with languages-ng's two .bats files minus the bats-tmpdir load; 23/23 pass, each watched failing before its script was added. shared-clones.bash and backlog.bash byte-identical to plcc-ng a66c866f. devcontainer.json differs from languages-ng d2fa76b2 only in name, image (plcc-ng:2, unpinned as before), no shellcheck feature, plcc-ng-demo-claude volume, and safe.directory ${containerWorkspaceFolder}; github-cli lock entry copied from plcc-ng. .gitattributes is new; no file needed renormalizing. AC 2-6 met on the branch, pending merge in the cutover; AC 7 (smoke test) after it, in a rebuilt container.
+
+Whole-branch review found one defect, fixed in 6473bee1: bats.bash led postCreateCommand's && chain, so an offline first build failed postCreateCommand and skipped postStart/postAttach (the SSH socket removal). It now warns and continues.
+
+For triage at close: (1) languages-ng (CR-1028) has the same bats.bash-first postCreateCommand; port 6473bee1 there. (2) The org guide's #working-in-a-devcontainer anchor lands with dev's step 3 (as in CR-1028). (3) Copied from plcc-ng, still deferred there: the lock test's unbounded wait loop (bin/tests/shared-clones.bats:165), a clone killed mid-checkout passing as complete, and a hanging fetch holding the shared lock until TCP timeout. (4) No CI runs this repo's new bats suite.
 <!-- SECTION:NOTES:END -->
