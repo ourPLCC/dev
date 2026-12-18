@@ -1,9 +1,11 @@
 ---
 id: CR-1033
 title: Stop pushing PR images from CI
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@stoney'
 created_date: '2026-12-18 20:46'
+updated_date: '2026-12-18 20:46'
 labels: []
 dependencies: []
 type: chore
