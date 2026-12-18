@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@stoney'
 created_date: '2026-10-13 13:54'
-updated_date: '2026-12-18 19:24'
+updated_date: '2026-12-18 20:16'
 labels: []
 dependencies:
   - CR-1024
@@ -45,4 +45,6 @@ Nobody can push from inside languages-ng's devcontainer, so every push happens o
 2026-10-30: fixed two of the deferred minors. Every commit now ends with 'Part of CR-1028.', and CONTRIBUTING says dev's bin/push.bash; both were rewritten before any push. Branch is now ba2f24c..39a04e1, bin/test.bash 214/214. Noted the wording on CR-1027. Still deferred: the org-guide anchor, which lands with dev's step 3, and the unbounded lock-test loop, which should be fixed in plcc-ng first.
 
 Copilot review on the PR found two defects in the devcontainer setup copied from plcc-ng (CR-1027): GitHub SSH remotes could not fetch or push with no SSH agent (gh's helper answers only HTTPS), and a failed shared clone failed postCreateCommand, which also skips postStart and postAttach. Both fixed on languages-ng branch cr-1028-push-from-devcontainer in d2fa76b (url.https://github.com/.insteadOf for git@github.com: and ssh://git@github.com/; clone failure now warns and skips backlog). plcc-ng likely has both; check under CR-1027 or a new CR.
+
+2026-12-18, from CR-1029's review: bats.bash leads postCreateCommand's && chain, so an offline first build fails postCreateCommand and skips postStart/postAttach (including the SSH socket removal). plcc-ng-demo fixed it in 6473bee1 (warn and continue); port that here.
 <!-- SECTION:NOTES:END -->
