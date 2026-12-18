@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@stoney'
 created_date: '2026-12-18 21:08'
-updated_date: '2026-12-18 21:08'
+updated_date: '2026-12-18 21:09'
 labels: []
 dependencies: []
 type: fix
@@ -25,3 +25,9 @@ Neither image can be built. The Python feature both images pin (1.8.0, by digest
 - [ ] #2 The CR records the cause
 - [ ] #3 The fix does not rely on whichever pipx version is newest happening to work
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-18: cause: images pin the Python feature 1.8.0 (lock files, by digest), which installs pipx unpinned and leaves /usr/local/py-utils group-writable while pipx runs; pipx 1.21.8 refuses a PIPX_HOME another account can change. Upstream Python feature 1.8.2 keeps PIPX_HOME owned by root while pipx runs 'so pipx's directory trust checks pass' (install.sh lines 1023-1025 on main). test-feature passed on PR #19 because the feature test resolves python:1 to the newest version, not the image lock. On branch cr-1034-fix-python-feature-pipx (off origin/main a73966c), uncommitted: devcontainer upgrade bumps only the Python feature, 1.8.0 -> 1.8.2, in both image lock files. Building both images locally to verify. Open with the maintainer: the feature still installs the newest pipx, so AC 3 is met only in the sense that the pinned feature is written for pipx's trust check.
+<!-- SECTION:NOTES:END -->
