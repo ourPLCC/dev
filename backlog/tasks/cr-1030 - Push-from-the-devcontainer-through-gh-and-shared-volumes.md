@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@stoney'
 created_date: '2026-10-13 13:54'
-updated_date: '2026-12-18 20:31'
+updated_date: '2026-12-18 20:32'
 labels: []
 dependencies:
   - CR-1026
@@ -37,4 +37,6 @@ Nobody can push from inside plcc-ng-devcontainer's devcontainer, so every push h
 
 <!-- SECTION:NOTES:BEGIN -->
 2026-10-13: AC 6 narrowed from the full Verification checklist on three hosts to a smoke test, by the maintainer's decision; CR-1027 runs the full checklist.
+
+2026-12-18: started on plcc-ng-devcontainer branch cr-1030-push-from-devcontainer (off origin/main a73966c, no commits yet). Surveyed plcc-ng-demo cr-1029 (6473bee1) and plcc-ng cr-1027 (f189fbef): shared-clones.bash and backlog.bash byte-identical between them; this repo's claude-imports.bash differs from theirs only by its two SPDX header lines. This repo has no bats, no bin/tests, and no CI for bin/; ci.yml builds images and tests the feature only. Open questions for the maintainer before implementing: (1) ci.yml's build job runs PR-branch scripts (scripts/build-and-test.sh) after logging in to ghcr with a packages: write GITHUB_TOKEN, so once a container can push a branch and open a PR, that branch can push any tag of the published images, not just :pr-N; it touches the release path, so not changed here without approval. (2) CR-1027's note asks to fold the Codespaces packages: write gap into CR-1030 as a criterion; needs approval. Next: maintainer approves the adaptation plan, then implement test-first.
 <!-- SECTION:NOTES:END -->
