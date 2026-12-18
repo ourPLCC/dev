@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@stoney'
 created_date: '2026-12-18 20:46'
-updated_date: '2026-12-18 20:53'
+updated_date: '2026-12-18 20:54'
 labels: []
 dependencies: []
 type: chore
@@ -33,4 +33,6 @@ CI builds both images for every PR and pushes them to ghcr as :pr-N. The build j
 2026-12-18: on plcc-ng-devcontainer branch cr-1033-stop-pushing-pr-images (off origin/main a73966c), uncommitted: ci.yml's build job drops packages: write, the ghcr login, and the push, and builds with build-and-test.sh's default :dev tag; the comment job is gone (ruleset requires only ci-gate, checked through the rules API). Maintainer guide's 'Testing a PR build' now says to build locally; its tag-cleanup section drops pr-{N}. CONTRIBUTING's 'Making a change' updated. The merged central-tracker spec still mentions pr-{N} images; frozen, left as is. actionlint not run (pulling its image was blocked by the permission check). No spec: the ACs settle what to build. Next: verify the docs' devcontainer exec claim with a local build, commit, then the maintainer pushes from the host (workflow change) and deletes the :pr-N tags (AC 4) in ghcr's web UI.
 
 2026-12-18: committed c0ed2b1c (ci) and 962676e2 (docs); maintainer pushed and opened the PR. AC 4 prep: ghcr has pr-1..6, pr-12..14, pr-16 in both devcontainers/plcc-ng and plcc-ng-full, each on its own digest; none is referenced by a release index (checked with the maintainer guide's method over the registry API). GHCR deletes versions, not tags, in the package's versions list (needs package admin); maintainer is deleting them. Next: re-query ghcr to confirm no pr- tags remain and release tags still resolve; finish the local-build check of the docs' devcontainer exec claim.
+
+2026-12-18: PR #19 open; Copilot review clean. Verified the maintainer guide's claim with a minimal config: after devcontainer up, devcontainer exec --workspace-folder opens a shell in the running container. Found while checking: a local build of the plcc-ng image (bash scripts/build-and-test.sh plcc-ng, in this repo's devcontainer) fails in the upstream Python feature: pipx 1.21.8 refuses with 'Cannot write the shared pip path in /usr/local/py-utils/venvs/pipx/... Another account can change /usr/local/py-utils'. Not caused by this branch (it touches no image input). Watching PR #19's CI build to see whether GitHub's runners fail the same way; if they do, ci-gate blocks this PR and every image build, and CR-1026's AC 4 (a real release) is blocked too.
 <!-- SECTION:NOTES:END -->
