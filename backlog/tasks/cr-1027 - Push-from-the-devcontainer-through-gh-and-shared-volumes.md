@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@stoney'
 created_date: '2026-10-13 13:54'
-updated_date: '2026-12-18 20:16'
+updated_date: '2026-12-18 20:17'
 labels: []
 dependencies:
   - CR-1021
@@ -104,4 +104,6 @@ For review at close: the Verification asymmetry. Only plcc-ng runs the full chec
 2026-12-18: ported languages-ng's d2fa76b (CR-1028) to plcc-ng: GitHub SSH remotes rewritten to HTTPS via url.insteadOf, and a failed shared clone now warns and skips backlog instead of failing postCreateCommand. Commit on cr-1027-push-from-devcontainer, not yet pushed (gh missing until the container is rebuilt). Verified both SSH URL forms resolve with git ls-remote; a rebuilt container is still needed to exercise it end to end.
 
 2026-12-18: fixed the bin/push.bash wording from CR-1028's review (CONTRIBUTING now says dev's bin/push.bash); commit on the branch, unpushed. Deferred for triage at close, raised by CR-1028 and CR-1029, which copied it: the lock test's wait loop in bin/test/... shared-clones bats is unbounded, so a lock bug hangs the test instead of failing it; fix here first, then port.
+
+Correction to the note above: in plcc-ng the lock test is in tests/bats/commands/shared-clones.bats (bin/tests/shared-clones.bats in languages-ng and plcc-ng-demo).
 <!-- SECTION:NOTES:END -->
