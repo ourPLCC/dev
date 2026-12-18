@@ -1,0 +1,26 @@
+---
+id: CR-1033
+title: Stop pushing PR images from CI
+status: To Do
+assignee: []
+created_date: '2026-12-18 20:46'
+labels: []
+dependencies: []
+type: chore
+project: plcc-ng-devcontainer
+ordinal: 25000
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+CI builds both images for every PR and pushes them to ghcr as :pr-N. The build job runs the PR branch's own scripts after logging in to ghcr with a packages: write GITHUB_TOKEN, and that token can push any tag of the published images, not just :pr-N. Today only people with write access push branches, but once containers can push branches and open PRs (CR-1030), a prompt-injected agent could overwrite the images users pull, such as plcc-ng:2. Releases must keep pushing with GITHUB_TOKEN, since ghcr does not take the release App's token, so the fix is that no code from an unmerged branch runs with package write access.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 ci.yml builds and smoke-tests both images on a PR without packages: write, a ghcr login, or a push
+- [ ] #2 release.yml, the release environment, and its secrets are unchanged
+- [ ] #3 The docs no longer offer :pr-N images, and say how to build and try a PR's image locally
+- [ ] #4 The existing :pr-N tags are deleted from both image packages
+<!-- AC:END -->
