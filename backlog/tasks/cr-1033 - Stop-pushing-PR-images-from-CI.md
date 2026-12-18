@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@stoney'
 created_date: '2026-12-18 20:46'
-updated_date: '2026-12-18 20:47'
+updated_date: '2026-12-18 20:53'
 labels: []
 dependencies: []
 type: chore
@@ -31,4 +31,6 @@ CI builds both images for every PR and pushes them to ghcr as :pr-N. The build j
 
 <!-- SECTION:NOTES:BEGIN -->
 2026-12-18: on plcc-ng-devcontainer branch cr-1033-stop-pushing-pr-images (off origin/main a73966c), uncommitted: ci.yml's build job drops packages: write, the ghcr login, and the push, and builds with build-and-test.sh's default :dev tag; the comment job is gone (ruleset requires only ci-gate, checked through the rules API). Maintainer guide's 'Testing a PR build' now says to build locally; its tag-cleanup section drops pr-{N}. CONTRIBUTING's 'Making a change' updated. The merged central-tracker spec still mentions pr-{N} images; frozen, left as is. actionlint not run (pulling its image was blocked by the permission check). No spec: the ACs settle what to build. Next: verify the docs' devcontainer exec claim with a local build, commit, then the maintainer pushes from the host (workflow change) and deletes the :pr-N tags (AC 4) in ghcr's web UI.
+
+2026-12-18: committed c0ed2b1c (ci) and 962676e2 (docs); maintainer pushed and opened the PR. AC 4 prep: ghcr has pr-1..6, pr-12..14, pr-16 in both devcontainers/plcc-ng and plcc-ng-full, each on its own digest; none is referenced by a release index (checked with the maintainer guide's method over the registry API). GHCR deletes versions, not tags, in the package's versions list (needs package admin); maintainer is deleting them. Next: re-query ghcr to confirm no pr- tags remain and release tags still resolve; finish the local-build check of the docs' devcontainer exec claim.
 <!-- SECTION:NOTES:END -->
