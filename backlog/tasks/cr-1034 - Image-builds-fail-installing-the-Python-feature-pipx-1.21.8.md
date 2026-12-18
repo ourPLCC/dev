@@ -1,9 +1,11 @@
 ---
 id: CR-1034
 title: Image builds fail installing the Python feature (pipx 1.21.8)
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@stoney'
 created_date: '2026-12-18 21:08'
+updated_date: '2026-12-18 21:08'
 labels: []
 dependencies: []
 type: fix
