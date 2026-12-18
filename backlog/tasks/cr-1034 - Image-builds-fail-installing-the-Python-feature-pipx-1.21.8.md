@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@stoney'
 created_date: '2026-12-18 21:08'
-updated_date: '2026-12-18 21:13'
+updated_date: '2026-12-18 21:33'
 labels: []
 dependencies: []
 type: fix
@@ -21,9 +21,9 @@ Neither image can be built. The Python feature both images pin (1.8.0, by digest
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Both images build and pass their smoke tests
+- [x] #1 Both images build and pass their smoke tests
 - [x] #2 The CR records the cause
-- [ ] #3 The images pin a Python feature version that handles pipx's directory trust check
+- [x] #3 The images pin a Python feature version that handles pipx's directory trust check
 <!-- AC:END -->
 
 ## Implementation Notes
@@ -32,4 +32,6 @@ Neither image can be built. The Python feature both images pin (1.8.0, by digest
 2026-12-18: cause: images pin the Python feature 1.8.0 (lock files, by digest), which installs pipx unpinned and leaves /usr/local/py-utils group-writable while pipx runs; pipx 1.21.8 refuses a PIPX_HOME another account can change. Upstream Python feature 1.8.2 keeps PIPX_HOME owned by root while pipx runs 'so pipx's directory trust checks pass' (install.sh lines 1023-1025 on main). test-feature passed on PR #19 because the feature test resolves python:1 to the newest version, not the image lock. On branch cr-1034-fix-python-feature-pipx (off origin/main a73966c), uncommitted: devcontainer upgrade bumps only the Python feature, 1.8.0 -> 1.8.2, in both image lock files. Building both images locally to verify. Open with the maintainer: the feature still installs the newest pipx, so AC 3 is met only in the sense that the pinned feature is written for pipx's trust check.
 
 2026-12-18: AC 3 reworded by the maintainer's decision: the Python feature has no option to pin pipx, so the criterion is now that the images pin a feature version that handles pipx's directory trust check (1.8.2). AC 2 met by the cause note above.
+
+2026-12-18: AC 1 and AC 3 met locally: with Python feature 1.8.2 in both lock files, bash scripts/build-and-test.sh passed for plcc-ng (10/10 smoke checks) and plcc-ng-full (12/12), both installing pipx 1.21.8, the version that failed CI. Committed as ff on branch cr-1034-fix-python-feature-pipx, unpushed. Merging it releases 2.0.4 (fix:), which may also serve as CR-1026's AC 4 release. Next: maintainer pushes and opens the PR; CI's builds confirm on GitHub's runners; after merge, rebase or re-run PR #19 (CR-1033).
 <!-- SECTION:NOTES:END -->
