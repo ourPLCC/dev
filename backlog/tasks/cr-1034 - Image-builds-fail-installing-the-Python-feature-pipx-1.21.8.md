@@ -34,4 +34,6 @@ Neither image can be built. The Python feature both images pin (1.8.0, by digest
 2026-12-18: AC 3 reworded by the maintainer's decision: the Python feature has no option to pin pipx, so the criterion is now that the images pin a feature version that handles pipx's directory trust check (1.8.2). AC 2 met by the cause note above.
 
 2026-12-18: AC 1 and AC 3 met locally: with Python feature 1.8.2 in both lock files, bash scripts/build-and-test.sh passed for plcc-ng (10/10 smoke checks) and plcc-ng-full (12/12), both installing pipx 1.21.8, the version that failed CI. Committed as ff on branch cr-1034-fix-python-feature-pipx, unpushed. Merging it releases 2.0.4 (fix:), which may also serve as CR-1026's AC 4 release. Next: maintainer pushes and opens the PR; CI's builds confirm on GitHub's runners; after merge, rebase or re-run PR #19 (CR-1033).
+
+Correction to the note above: the commit is c35b291f, not 'ff'.
 <!-- SECTION:NOTES:END -->
