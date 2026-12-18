@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@stoney'
 created_date: '2026-12-18 20:46'
-updated_date: '2026-12-18 20:54'
+updated_date: '2026-12-18 21:01'
 labels: []
 dependencies: []
 type: chore
@@ -24,7 +24,7 @@ CI builds both images for every PR and pushes them to ghcr as :pr-N. The build j
 - [ ] #1 ci.yml builds and smoke-tests both images on a PR without packages: write, a ghcr login, or a push
 - [ ] #2 release.yml, the release environment, and its secrets are unchanged
 - [ ] #3 The docs no longer offer :pr-N images, and say how to build and try a PR's image locally
-- [ ] #4 The existing :pr-N tags are deleted from both image packages
+- [x] #4 The existing :pr-N tags are deleted from both image packages
 <!-- AC:END -->
 
 ## Implementation Notes
@@ -35,4 +35,6 @@ CI builds both images for every PR and pushes them to ghcr as :pr-N. The build j
 2026-12-18: committed c0ed2b1c (ci) and 962676e2 (docs); maintainer pushed and opened the PR. AC 4 prep: ghcr has pr-1..6, pr-12..14, pr-16 in both devcontainers/plcc-ng and plcc-ng-full, each on its own digest; none is referenced by a release index (checked with the maintainer guide's method over the registry API). GHCR deletes versions, not tags, in the package's versions list (needs package admin); maintainer is deleting them. Next: re-query ghcr to confirm no pr- tags remain and release tags still resolve; finish the local-build check of the docs' devcontainer exec claim.
 
 2026-12-18: PR #19 open; Copilot review clean. Verified the maintainer guide's claim with a minimal config: after devcontainer up, devcontainer exec --workspace-folder opens a shell in the running container. Found while checking: a local build of the plcc-ng image (bash scripts/build-and-test.sh plcc-ng, in this repo's devcontainer) fails in the upstream Python feature: pipx 1.21.8 refuses with 'Cannot write the shared pip path in /usr/local/py-utils/venvs/pipx/... Another account can change /usr/local/py-utils'. Not caused by this branch (it touches no image input). Watching PR #19's CI build to see whether GitHub's runners fail the same way; if they do, ci-gate blocks this PR and every image build, and CR-1026's AC 4 (a real release) is blocked too.
+
+2026-12-18: AC 4 met: maintainer deleted the pr-N versions; ghcr's registry API shows 0 pr- tags in devcontainers/plcc-ng and plcc-ng-full (38 -> 28 tags each), and every release tag (1.0.0 through 2.0.3, 1, 1.0, 2, 2.0, latest) still resolves both its amd64 and arm64 manifests.
 <!-- SECTION:NOTES:END -->
