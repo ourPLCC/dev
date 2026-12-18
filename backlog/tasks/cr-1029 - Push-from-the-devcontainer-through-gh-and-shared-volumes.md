@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@stoney'
 created_date: '2026-10-13 13:54'
-updated_date: '2026-12-18 20:00'
+updated_date: '2026-12-18 20:13'
 labels: []
 dependencies:
   - CR-1027
@@ -48,4 +48,6 @@ AC 1 met by CR-1031's work (2026-10-13): plcc-ng-demo's main ruleset requires a 
 Whole-branch review found one defect, fixed in 6473bee1: bats.bash led postCreateCommand's && chain, so an offline first build failed postCreateCommand and skipped postStart/postAttach (the SSH socket removal). It now warns and continues.
 
 For triage at close: (1) languages-ng (CR-1028) has the same bats.bash-first postCreateCommand; port 6473bee1 there. (2) The org guide's #working-in-a-devcontainer anchor lands with dev's step 3 (as in CR-1028). (3) Copied from plcc-ng, still deferred there: the lock test's unbounded wait loop (bin/tests/shared-clones.bats:165), a clone killed mid-checkout passing as complete, and a hanging fetch holding the shared lock until TCP timeout. (4) No CI runs this repo's new bats suite.
+
+2026-12-18: branch pushed from the host; draft PR https://github.com/ourPLCC/plcc-ng-demo/pull/9 (merge only in the cutover, after dev's step 3). Next: address review comments (e.g. Copilot) if any; smoke test (AC 7) after the cutover.
 <!-- SECTION:NOTES:END -->
