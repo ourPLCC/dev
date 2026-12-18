@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@stoney'
 created_date: '2026-12-18 20:46'
-updated_date: '2026-12-18 21:01'
+updated_date: '2026-12-18 21:05'
 labels: []
 dependencies: []
 type: chore
@@ -39,4 +39,6 @@ CI builds both images for every PR and pushes them to ghcr as :pr-N. The build j
 2026-12-18: AC 4 met: maintainer deleted the pr-N versions; ghcr's registry API shows 0 pr- tags in devcontainers/plcc-ng and plcc-ng-full (38 -> 28 tags each), and every release tag (1.0.0 through 2.0.3, 1, 1.0, 2, 2.0, latest) still resolves both its amd64 and arm64 manifests.
 
 2026-12-18: PR #19 CI: changes, test-feature succeeded; build (plcc-ng) failed with exit 1 (job 155452864400; logs need auth, annotations give no cause); build (plcc-ng-full) still running. Likely the same Python-feature pipx failure seen locally; to be confirmed from the job log. If so, ci-gate blocks PR #19 until the image build is fixed, which is separate work (needs a CR of its own, with the maintainer's approval).
+
+2026-12-18: confirmed from the job log (pasted by the maintainer): CI's build (plcc-ng) on PR #19 fails in the upstream Python feature, pipx 1.21.8 'Cannot write the shared pip path in /usr/local/py-utils/venvs/pipx/lib/python3.12/site-packages. Another account can change /usr/local/py-utils', the same failure as the local build. Not caused by this branch. PR #19 is blocked by ci-gate until the image build is fixed; awaiting the maintainer's approval to file a CR for it.
 <!-- SECTION:NOTES:END -->
