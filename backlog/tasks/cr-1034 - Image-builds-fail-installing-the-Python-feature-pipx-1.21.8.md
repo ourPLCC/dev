@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@stoney'
 created_date: '2026-12-18 21:08'
-updated_date: '2026-12-18 21:09'
+updated_date: '2026-12-18 21:13'
 labels: []
 dependencies: []
 type: fix
@@ -23,7 +23,7 @@ Neither image can be built. The Python feature both images pin (1.8.0, by digest
 <!-- AC:BEGIN -->
 - [ ] #1 Both images build and pass their smoke tests
 - [ ] #2 The CR records the cause
-- [ ] #3 The fix does not rely on whichever pipx version is newest happening to work
+- [ ] #3 The images pin a Python feature version that handles pipx's directory trust check
 <!-- AC:END -->
 
 ## Implementation Notes
