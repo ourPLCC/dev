@@ -1,9 +1,11 @@
 ---
 id: CR-1035
 title: Warn against re-running a release that failed after tagging
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@stoney'
 created_date: '2026-12-19 17:32'
+updated_date: '2026-12-19 17:33'
 labels: []
 dependencies: []
 type: docs
