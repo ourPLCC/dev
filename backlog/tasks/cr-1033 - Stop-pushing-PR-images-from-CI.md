@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@stoney'
 created_date: '2026-12-18 20:46'
-updated_date: '2026-12-19 12:52'
+updated_date: '2026-12-19 17:24'
 labels: []
 dependencies:
   - CR-1034
@@ -22,10 +22,10 @@ CI builds both images for every PR and pushes them to ghcr as :pr-N. The build j
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 ci.yml builds and smoke-tests both images on a PR without packages: write, a ghcr login, or a push
-- [ ] #2 release.yml, the release environment, and its secrets are unchanged
-- [ ] #3 The docs no longer offer :pr-N images, and say how to build and try a PR's image locally
-- [x] #4 The existing :pr-N tags are deleted from both image packages
+- [x] #1 ci.yml builds and smoke-tests both images on a PR without packages: write, a ghcr login, or a push
+- [x] #2 release.yml, the release environment, and its secrets are unchanged
+- [x] #3 The docs no longer offer :pr-N images, and say how to build and try a PR's image locally
+- [ ] #4 The existing :pr-N tags are deleted from both image packages
 <!-- AC:END -->
 
 ## Implementation Notes
@@ -44,4 +44,6 @@ CI builds both images for every PR and pushes them to ghcr as :pr-N. The build j
 2026-12-18: confirmed from the job log (pasted by the maintainer): CI's build (plcc-ng) on PR #19 fails in the upstream Python feature, pipx 1.21.8 'Cannot write the shared pip path in /usr/local/py-utils/venvs/pipx/lib/python3.12/site-packages. Another account can change /usr/local/py-utils', the same failure as the local build. Not caused by this branch. PR #19 is blocked by ci-gate until the image build is fixed; awaiting the maintainer's approval to file a CR for it.
 
 2026-12-19: CR-1034 merged (PR #20). Maintainer merged origin/main into cr-1033-stop-pushing-pr-images on the host and pushed (head 4203b7c7); PR #19's CI re-running with the fixed lock files.
+
+2026-12-19: PR #19 merged as 572a272d. AC 1: PR #19's own CI ran the new ci.yml (both builds and ci-gate succeeded) and ghcr has no pr-19 tag. AC 2: the merge changes only ci.yml, CONTRIBUTING.md and docs/maintainer-guide.md; release.yml, the release environment and its secrets untouched. AC 3: maintainer guide 'Testing a PR build' and CONTRIBUTING updated. AC 4 unchecked again: PR #20 (CR-1034) ran the old ci.yml before #19 merged and pushed pr-20 to both packages (digests 774498f40607, f0acbba0c90f; no release references them). Re-check after the maintainer deletes them.
 <!-- SECTION:NOTES:END -->
