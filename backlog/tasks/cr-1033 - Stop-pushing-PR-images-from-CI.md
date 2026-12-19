@@ -1,11 +1,11 @@
 ---
 id: CR-1033
 title: Stop pushing PR images from CI
-status: In Progress
+status: Done
 assignee:
   - '@stoney'
 created_date: '2026-12-18 20:46'
-updated_date: '2026-12-19 17:29'
+updated_date: '2026-12-19 17:30'
 labels: []
 dependencies:
   - CR-1034
@@ -49,3 +49,9 @@ CI builds both images for every PR and pushes them to ghcr as :pr-N. The build j
 
 2026-12-19: AC 4 met again: maintainer deleted pr-20 in both packages; ghcr shows no pr- tags in either (31 tags each), and 2.0.5 and latest still present. The Release run on #19's merge (572a272d) succeeded and published nothing (latest release still v2.0.5), as expected for ci:/docs: commits. All ACs met. Left to check on the next PR that touches the images: it gets no pr-N tag.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+CI no longer pushes PR images. ci.yml's build job builds and smoke-tests both images without packages: write, a ghcr login, or a push, and the job that commented :pr-N tags is gone (only ci-gate is required, so no check went missing). Releases still push from release.yml on main, unchanged. The maintainer guide's 'Testing a PR build' now says to build a PR's image locally with scripts/build-and-test.sh, and CONTRIBUTING links to it. All pr-N versions (pr-1..6, 12..14, 16, 20) were deleted from both image packages after checking no release referenced them. Merged as PR #19 (572a272d); its own CI left no pr-19 tag. Along the way, PR #19's image builds exposed a pipx break in the Python feature, fixed under CR-1034.
+<!-- SECTION:FINAL_SUMMARY:END -->
