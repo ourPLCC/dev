@@ -1,11 +1,11 @@
 ---
 id: CR-1026
 title: Apply GitHub-side protections for container push access
-status: In Progress
+status: Done
 assignee:
   - '@StoneyJackson'
 created_date: '2026-10-13 13:54'
-updated_date: '2026-12-19 17:30'
+updated_date: '2026-12-19 23:34'
 labels: []
 dependencies: []
 references:
@@ -44,3 +44,9 @@ AC 1 evidence (2026-10-13, public rules API): ruleset 19239448 'default branch' 
 
 2026-12-19: AC 4 met by Release run on fbe44724 (CR-1034's fix, PR #20), the first release since this CR's workflow changes: plan and release ran in the release environment with the App token; all four image builds, publish-images for both variants, and publish-feature succeeded; v2.0.5 published as a GitHub release, and ghcr's plcc-ng and plcc-ng-full 2.0.5, 2.0, 2 and latest point at the new multi-arch indexes. publish-feature had no new feature version to publish (still 1.0.5). Ticked by the maintainer's decision.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Changed plcc-ng-devcontainer's release path for container push access: it adopts the shared ourPLCC Release Bot (one bypass actor across repos); APP_ID and APP_PRIVATE_KEY moved from repository secrets to a release environment limited to main and v*; the 'default branch' ruleset (19239448) requires a PR and ci-gate and blocks force-push and deletion, and the 'tags' ruleset (25023555) blocks every tag push, both with the Release Bot as the only bypass (PR #18, a73966c). Verified by the public rules API (2026-10-13, rechecked 2026-12-19) and by the v2.0.5 Release run on fbe44724, which minted the App token in the release environment and published all four images and both variants' tags. publish-feature succeeded but had no new feature version (still 1.0.5), so the feature's publish path was not exercised; ticked by the maintainer's decision.
+<!-- SECTION:FINAL_SUMMARY:END -->
