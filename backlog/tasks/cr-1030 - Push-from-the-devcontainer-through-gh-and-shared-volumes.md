@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@stoney'
 created_date: '2026-10-13 13:54'
-updated_date: '2026-12-19 17:37'
+updated_date: '2026-12-19 17:50'
 labels: []
 dependencies:
   - CR-1026
@@ -45,4 +45,6 @@ Nobody can push from inside plcc-ng-devcontainer's devcontainer, so every push h
 2026-12-18: maintainer confirmed the adaptation plan (byte-identical scripts; tests in bin/tests/ with bats.bash and bin/test.bash; devcontainer CLI install warns and continues; maintainer-guide 'not a Codespace' line fixed) and approved adding AC 7 for the Codespaces packages: write gap from CR-1027's note. Web search found no support for pushing to ghcr with a GitHub App token (community reports 'installation not allowed to Write organization package'); fine-grained PATs lack packages, and classic PATs are blocked for the org. So releases must keep pushing images with GITHUB_TOKEN, this repo's Actions keep write access to the packages, and a workflow pushed from a Codespace can likely still publish: AC 7's fallback (CONTRIBUTING warning) may be the outcome. The ci.yml build-job question (PR-branch code with packages: write) is still open with the maintainer.
 
 2026-12-19: CR-1033 (stop pushing PR images, PR #19), CR-1034 (Python feature fix, released as v2.0.5) and CR-1035 (release re-run warning, PR #21) are Done. Branch cr-1030-push-from-devcontainer moved to origin/main 5c460385 (it had no commits), with no upstream. Comparison refs kept as refs/port/{demo,demo-main,plcc-ng}; delete at close. Next: step 4, implement test-first per the approved plan, including AC 7.
+
+2026-12-19: step 4 implemented on cr-1030-push-from-devcontainer, 5 commits 0add748d..cdee5cbf off main 5c460385, unpushed. bin/ scripts and tests byte-identical to plcc-ng-demo 6473bee1 (except this repo's claude-imports.bash, unchanged); bin/test.bash 23/23, each test file watched failing before its script. devcontainer.json differs from plcc-ng-demo's only in name, base image, the Node and Docker-in-Docker features (moby comment kept), the plcc-ng-devcontainer-claude volume, and the devcontainer CLI install, which now warns and continues. Built and started in Docker-in-Docker: gh 2.108.0 on Ubuntu 26.04, both volumes cloned and owned by vscode (change-requests still resolves through GitHub's redirect to dev), backlog 1.53.0 = pin, hooksPath set, no SSH socket, git push with gh logged out fails at once without a prompt. AC 7: CONTRIBUTING warns against running agents in a Codespace on this repo; no GitHub setting found to stop a Codespace-pushed workflow from publishing (see the earlier ghcr credential note). Found and fixed along the way: the Docker Desktop disk filled to 100% with this session's test images, which made the devcontainer CLI silently skip postCreate/postStart (its marker mkdir failed); pruned. Next: whole-branch review.
 <!-- SECTION:NOTES:END -->
