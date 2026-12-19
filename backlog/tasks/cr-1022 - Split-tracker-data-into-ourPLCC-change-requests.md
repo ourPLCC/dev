@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@stoney'
 created_date: '2026-10-13 13:53'
-updated_date: '2026-10-27 17:44'
+updated_date: '2026-12-19 23:41'
 labels: []
 dependencies: []
 references:
@@ -49,4 +49,6 @@ Correction: CR-1007 is not fixed yet. It is in backlog/completed/, and the backl
 CR-1007 fixed by the maintainer by hand (dev commit e4084d4); its final summary now references ourPLCC/dev#1. No other short reference to the old name remains in backlog/.
 
 2026-10-27: split spec amendment for short references committed on dev branch cr-1022-old-short-references (93fe173, from origin/main), unpushed; needs a PR against main before the cutover.
+
+2026-12-19: reran the short-reference search before the freeze. No change-requests#N, change-requests/issues/N, or change-requests/pull/N in dev (all files outside .git and worktrees, except the split spec) or plcc-ng. GitHub issue/PR search for 'change-requests' in the org found 17 PRs; scanning their bodies and issue comments found one reference, dev PR #3's list of what it left as written, inside a code span, so it never links: leave it. Not covered: GitHub code search (needs sign-in) over the repos not cloned here (languages-ng, plcc-ng-demo, plcc-ng-devcontainer, course-materials-ng), and PR review comments.
 <!-- SECTION:NOTES:END -->
