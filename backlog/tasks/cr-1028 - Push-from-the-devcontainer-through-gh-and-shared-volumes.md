@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@stoney'
 created_date: '2026-10-13 13:54'
-updated_date: '2026-12-19 23:20'
+updated_date: '2026-12-19 23:49'
 labels: []
 dependencies:
   - CR-1024
@@ -55,4 +55,6 @@ Copilot review on the PR found two defects in the devcontainer setup copied from
 2026-12-19: ported plcc-ng-devcontainer's 06f99741 as eb8ef0a on cr-1028-push-from-devcontainer: a failed backlog install now warns and postCreateCommand goes on; CONTRIBUTING says to rerun backlog.bash alone. bin/test.bash 217/217. 9acec65 and eb8ef0a are unpushed.
 
 2026-12-19: pushed 9acec65 and eb8ef0a (from the host); origin/cr-1028-push-from-devcontainer is at eb8ef0a.
+
+2026-12-19: re-diffed against plcc-ng PR #338 (still open, head 7ba33555). backlog.bash and shared-clones.bash byte-identical; tests differ only in this repo's harness (bats-tmpdir, BATS_TEST_DIRNAME); settings.json, lock-file and .gitattributes changes match; devcontainer.json and CONTRIBUTING differ only in repo-specific values (image, features, paths, claude volume, plcc-ng's ghcup/pdm, this repo's bats step). Nothing to port. Re-check if #338 changes again before the cutover.
 <!-- SECTION:NOTES:END -->
