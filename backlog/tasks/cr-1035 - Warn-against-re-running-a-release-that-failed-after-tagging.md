@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@stoney'
 created_date: '2026-12-19 17:32'
-updated_date: '2026-12-19 17:33'
+updated_date: '2026-12-19 17:34'
 labels: []
 dependencies: []
 type: docs
@@ -21,6 +21,12 @@ In October, the 2.0.4 release run failed after semantic-release had pushed the v
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The maintainer guide's release section says not to re-run a release job that failed after its version tag was pushed, and how to tell
-- [ ] #2 It gives the manual recovery: create the GitHub release for the tag, then build the multi-arch image tags as publish-images does
+- [ ] #1 The maintainer guide's release section says not to re-run a release job once main has moved past the run's commit, and how to tell
+- [ ] #2 It gives a recovery that publishes through the Release workflow: merge an empty fix: commit so the next patch release publishes the images and the GitHub release
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-19: ACs reworded while drafting. Old AC 1 tied the danger to the tag; a re-run is a silent no-op whenever main has moved past the run's commit (the @semantic-release/git commit is pushed before the tag, and any later merge does the same). Old AC 2's by-hand recovery (imagetools create outside Actions) needs a ghcr write credential maintainers may not have; whether the org's classic-PAT block covers ghcr is unverified, so the guide recovers through the next fix: release instead, as 2.0.5 did for 2.0.4.
+<!-- SECTION:NOTES:END -->
