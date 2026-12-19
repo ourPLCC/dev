@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@stoney'
 created_date: '2026-10-13 13:54'
-updated_date: '2026-12-19 17:53'
+updated_date: '2026-12-19 23:19'
 labels: []
 dependencies:
   - CR-1024
@@ -51,4 +51,6 @@ Copilot review on the PR found two defects in the devcontainer setup copied from
 2026-12-18: ported plcc-ng-demo's 6473bee1 as 9acec65 on cr-1028-push-from-devcontainer: a failed bats install now warns and postCreateCommand goes on.
 
 2026-12-19, from CR-1030's review: postCreateCommand runs bin/install/backlog.bash inside the 'if shared-clones.bash; then ...' branch with no fallback. Offline with the volumes already filled, shared-clones succeeds but npm cannot install backlog, so postCreateCommand fails and skips postStart and postAttach (the SSH socket removal). Present on languages-ng's pushed cr-1028 (d2fa76b2). plcc-ng-devcontainer fixed it in 06f99741 (CR-1030): wrap the step as { backlog.bash || echo '...' >&2; }; port it here.
+
+2026-12-19: ported plcc-ng-devcontainer's 06f99741 as eb8ef0a on cr-1028-push-from-devcontainer: a failed backlog install now warns and postCreateCommand goes on; CONTRIBUTING says to rerun backlog.bash alone. bin/test.bash 217/217. 9acec65 and eb8ef0a are unpushed.
 <!-- SECTION:NOTES:END -->
