@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@stoney'
 created_date: '2026-12-18 21:08'
-updated_date: '2026-12-18 21:33'
+updated_date: '2026-12-19 12:47'
 labels: []
 dependencies: []
 type: fix
@@ -36,4 +36,6 @@ Neither image can be built. The Python feature both images pin (1.8.0, by digest
 2026-12-18: AC 1 and AC 3 met locally: with Python feature 1.8.2 in both lock files, bash scripts/build-and-test.sh passed for plcc-ng (10/10 smoke checks) and plcc-ng-full (12/12), both installing pipx 1.21.8, the version that failed CI. Committed as ff on branch cr-1034-fix-python-feature-pipx, unpushed. Merging it releases 2.0.4 (fix:), which may also serve as CR-1026's AC 4 release. Next: maintainer pushes and opens the PR; CI's builds confirm on GitHub's runners; after merge, rebase or re-run PR #19 (CR-1033).
 
 Correction to the note above: the commit is c35b291f, not 'ff'.
+
+2026-12-19: PR #20 passed CI (both image builds on GitHub's runners) and was merged by the maintainer at 12:46 UTC as fbe44724. Release run on main started 12:46:09 UTC; expected to publish 2.0.4. Next: confirm the release published images and feature, then close CR-1034 (and check CR-1026's AC 4 against the same run).
 <!-- SECTION:NOTES:END -->
