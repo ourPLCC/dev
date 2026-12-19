@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@StoneyJackson'
 created_date: '2026-10-13 13:54'
-updated_date: '2026-10-13 19:32'
+updated_date: '2026-12-19 17:30'
 labels: []
 dependencies: []
 references:
@@ -26,7 +26,7 @@ Devcontainers are getting push access through a fine-grained token that any agen
 - [x] #1 Rulesets: main requires a pull request and blocks force-push and deletion; all tags block every push; the repo's release App is the only bypass actor
 - [x] #2 The CR records whether the repo keeps its own App or adopts the shared release App, and why
 - [x] #3 The App's secrets live in a release environment limited to main and release tags
-- [ ] #4 A release run after the change publishes its images and feature
+- [x] #4 A release run after the change publishes its images and feature
 <!-- AC:END -->
 
 ## Implementation Notes
@@ -41,4 +41,6 @@ Post-merge checks (2026-10-13), PR #18 merged as a73966c: Release run 3845427411
 AC 3 evidence (2026-10-13): APP_ID and APP_PRIVATE_KEY exist only as environment secrets of release (limited to main and v*); the repository-level copies are deleted.
 
 AC 1 evidence (2026-10-13, public rules API): ruleset 19239448 'default branch' on main applies deletion, non_fast_forward, pull_request (0 approvals), and the ci-gate status check; ruleset 25023555 'tags' (all tags) applies creation, update, deletion, non_fast_forward. Both active; the ourPLCC Release Bot is the only bypass actor (checked in the UI). Only AC 4 remains: the next real release.
+
+2026-12-19: AC 4 met by Release run on fbe44724 (CR-1034's fix, PR #20), the first release since this CR's workflow changes: plan and release ran in the release environment with the App token; all four image builds, publish-images for both variants, and publish-feature succeeded; v2.0.5 published as a GitHub release, and ghcr's plcc-ng and plcc-ng-full 2.0.5, 2.0, 2 and latest point at the new multi-arch indexes. publish-feature had no new feature version to publish (still 1.0.5). Ticked by the maintainer's decision.
 <!-- SECTION:NOTES:END -->
