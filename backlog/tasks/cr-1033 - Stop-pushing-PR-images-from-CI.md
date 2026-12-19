@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@stoney'
 created_date: '2026-12-18 20:46'
-updated_date: '2026-12-19 17:24'
+updated_date: '2026-12-19 17:29'
 labels: []
 dependencies:
   - CR-1034
@@ -25,7 +25,7 @@ CI builds both images for every PR and pushes them to ghcr as :pr-N. The build j
 - [x] #1 ci.yml builds and smoke-tests both images on a PR without packages: write, a ghcr login, or a push
 - [x] #2 release.yml, the release environment, and its secrets are unchanged
 - [x] #3 The docs no longer offer :pr-N images, and say how to build and try a PR's image locally
-- [ ] #4 The existing :pr-N tags are deleted from both image packages
+- [x] #4 The existing :pr-N tags are deleted from both image packages
 <!-- AC:END -->
 
 ## Implementation Notes
@@ -46,4 +46,6 @@ CI builds both images for every PR and pushes them to ghcr as :pr-N. The build j
 2026-12-19: CR-1034 merged (PR #20). Maintainer merged origin/main into cr-1033-stop-pushing-pr-images on the host and pushed (head 4203b7c7); PR #19's CI re-running with the fixed lock files.
 
 2026-12-19: PR #19 merged as 572a272d. AC 1: PR #19's own CI ran the new ci.yml (both builds and ci-gate succeeded) and ghcr has no pr-19 tag. AC 2: the merge changes only ci.yml, CONTRIBUTING.md and docs/maintainer-guide.md; release.yml, the release environment and its secrets untouched. AC 3: maintainer guide 'Testing a PR build' and CONTRIBUTING updated. AC 4 unchecked again: PR #20 (CR-1034) ran the old ci.yml before #19 merged and pushed pr-20 to both packages (digests 774498f40607, f0acbba0c90f; no release references them). Re-check after the maintainer deletes them.
+
+2026-12-19: AC 4 met again: maintainer deleted pr-20 in both packages; ghcr shows no pr- tags in either (31 tags each), and 2.0.5 and latest still present. The Release run on #19's merge (572a272d) succeeded and published nothing (latest release still v2.0.5), as expected for ci:/docs: commits. All ACs met. Left to check on the next PR that touches the images: it gets no pr-N tag.
 <!-- SECTION:NOTES:END -->
