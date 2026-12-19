@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@stoney'
 created_date: '2026-10-13 13:54'
-updated_date: '2026-12-19 17:53'
+updated_date: '2026-12-19 23:10'
 labels: []
 dependencies:
   - CR-1027
@@ -52,4 +52,6 @@ For triage at close: (1) languages-ng (CR-1028) has the same bats.bash-first pos
 2026-12-18: branch pushed from the host; draft PR https://github.com/ourPLCC/plcc-ng-demo/pull/9 (merge only in the cutover, after dev's step 3). Next: address review comments (e.g. Copilot) if any; smoke test (AC 7) after the cutover.
 
 2026-12-19, from CR-1030's review: postCreateCommand runs bin/install/backlog.bash inside the 'if shared-clones.bash; then ...' branch with no fallback. Offline with the volumes already filled, shared-clones succeeds but npm cannot install backlog, so postCreateCommand fails and skips postStart and postAttach (the SSH socket removal). Present on plcc-ng-demo's pushed cr-1029 (6473bee1). plcc-ng-devcontainer fixed it in 06f99741 (CR-1030): wrap the step as { backlog.bash || echo '...' >&2; }, and CONTRIBUTING says to rerun just that script; port it here.
+
+2026-12-19: ported plcc-ng-devcontainer's 06f99741 as 16fe6ad3 on cr-1029-push-from-devcontainer: a failed backlog install now warns and postCreateCommand goes on; CONTRIBUTING says to rerun just that script. bin/test.bash 23/23. Unpushed.
 <!-- SECTION:NOTES:END -->
