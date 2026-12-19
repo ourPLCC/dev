@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@stoney'
 created_date: '2026-10-13 13:54'
-updated_date: '2026-12-18 20:13'
+updated_date: '2026-12-19 17:53'
 labels: []
 dependencies:
   - CR-1027
@@ -50,4 +50,6 @@ Whole-branch review found one defect, fixed in 6473bee1: bats.bash led postCreat
 For triage at close: (1) languages-ng (CR-1028) has the same bats.bash-first postCreateCommand; port 6473bee1 there. (2) The org guide's #working-in-a-devcontainer anchor lands with dev's step 3 (as in CR-1028). (3) Copied from plcc-ng, still deferred there: the lock test's unbounded wait loop (bin/tests/shared-clones.bats:165), a clone killed mid-checkout passing as complete, and a hanging fetch holding the shared lock until TCP timeout. (4) No CI runs this repo's new bats suite.
 
 2026-12-18: branch pushed from the host; draft PR https://github.com/ourPLCC/plcc-ng-demo/pull/9 (merge only in the cutover, after dev's step 3). Next: address review comments (e.g. Copilot) if any; smoke test (AC 7) after the cutover.
+
+2026-12-19, from CR-1030's review: postCreateCommand runs bin/install/backlog.bash inside the 'if shared-clones.bash; then ...' branch with no fallback. Offline with the volumes already filled, shared-clones succeeds but npm cannot install backlog, so postCreateCommand fails and skips postStart and postAttach (the SSH socket removal). Present on plcc-ng-demo's pushed cr-1029 (6473bee1). plcc-ng-devcontainer fixed it in 06f99741 (CR-1030): wrap the step as { backlog.bash || echo '...' >&2; }, and CONTRIBUTING says to rerun just that script; port it here.
 <!-- SECTION:NOTES:END -->
