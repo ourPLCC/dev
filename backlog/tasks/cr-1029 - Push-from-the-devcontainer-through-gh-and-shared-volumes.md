@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@stoney'
 created_date: '2026-10-13 13:54'
-updated_date: '2026-12-19 23:10'
+updated_date: '2026-12-19 23:15'
 labels: []
 dependencies:
   - CR-1027
@@ -54,4 +54,6 @@ For triage at close: (1) languages-ng (CR-1028) has the same bats.bash-first pos
 2026-12-19, from CR-1030's review: postCreateCommand runs bin/install/backlog.bash inside the 'if shared-clones.bash; then ...' branch with no fallback. Offline with the volumes already filled, shared-clones succeeds but npm cannot install backlog, so postCreateCommand fails and skips postStart and postAttach (the SSH socket removal). Present on plcc-ng-demo's pushed cr-1029 (6473bee1). plcc-ng-devcontainer fixed it in 06f99741 (CR-1030): wrap the step as { backlog.bash || echo '...' >&2; }, and CONTRIBUTING says to rerun just that script; port it here.
 
 2026-12-19: ported plcc-ng-devcontainer's 06f99741 as 16fe6ad3 on cr-1029-push-from-devcontainer: a failed backlog install now warns and postCreateCommand goes on; CONTRIBUTING says to rerun just that script. bin/test.bash 23/23. Unpushed.
+
+2026-12-19: PR #9 head is 16fe6ad3, open, draft, mergeable_state clean, no CI runs (known; see triage item 4). Copilot's 2026-12-18 review: no inline issues; one 'closer look' that fresh dev clones get no core.hooksPath. No change needed: the spec ('Where the shared clones live') sets hooksPath only on change-requests; dev's hooks run bin/check.py, which checks only backlog/, and that moves to change-requests in the split; dev takes changes only through PRs, where its check.yml runs check.py. The PR merges only in the cutover, after the split.
 <!-- SECTION:NOTES:END -->
