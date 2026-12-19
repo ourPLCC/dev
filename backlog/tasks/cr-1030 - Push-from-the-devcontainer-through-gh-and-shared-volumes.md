@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@stoney'
 created_date: '2026-10-13 13:54'
-updated_date: '2026-12-18 20:46'
+updated_date: '2026-12-19 17:37'
 labels: []
 dependencies:
   - CR-1026
@@ -43,4 +43,6 @@ Nobody can push from inside plcc-ng-devcontainer's devcontainer, so every push h
 2026-12-18: started on plcc-ng-devcontainer branch cr-1030-push-from-devcontainer (off origin/main a73966c, no commits yet). Surveyed plcc-ng-demo cr-1029 (6473bee1) and plcc-ng cr-1027 (f189fbef): shared-clones.bash and backlog.bash byte-identical between them; this repo's claude-imports.bash differs from theirs only by its two SPDX header lines. This repo has no bats, no bin/tests, and no CI for bin/; ci.yml builds images and tests the feature only. Open questions for the maintainer before implementing: (1) ci.yml's build job runs PR-branch scripts (scripts/build-and-test.sh) after logging in to ghcr with a packages: write GITHUB_TOKEN, so once a container can push a branch and open a PR, that branch can push any tag of the published images, not just :pr-N; it touches the release path, so not changed here without approval. (2) CR-1027's note asks to fold the Codespaces packages: write gap into CR-1030 as a criterion; needs approval. Next: maintainer approves the adaptation plan, then implement test-first.
 
 2026-12-18: maintainer confirmed the adaptation plan (byte-identical scripts; tests in bin/tests/ with bats.bash and bin/test.bash; devcontainer CLI install warns and continues; maintainer-guide 'not a Codespace' line fixed) and approved adding AC 7 for the Codespaces packages: write gap from CR-1027's note. Web search found no support for pushing to ghcr with a GitHub App token (community reports 'installation not allowed to Write organization package'); fine-grained PATs lack packages, and classic PATs are blocked for the org. So releases must keep pushing images with GITHUB_TOKEN, this repo's Actions keep write access to the packages, and a workflow pushed from a Codespace can likely still publish: AC 7's fallback (CONTRIBUTING warning) may be the outcome. The ci.yml build-job question (PR-branch code with packages: write) is still open with the maintainer.
+
+2026-12-19: CR-1033 (stop pushing PR images, PR #19), CR-1034 (Python feature fix, released as v2.0.5) and CR-1035 (release re-run warning, PR #21) are Done. Branch cr-1030-push-from-devcontainer moved to origin/main 5c460385 (it had no commits), with no upstream. Comparison refs kept as refs/port/{demo,demo-main,plcc-ng}; delete at close. Next: step 4, implement test-first per the approved plan, including AC 7.
 <!-- SECTION:NOTES:END -->
