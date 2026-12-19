@@ -108,4 +108,6 @@ For review at close: the Verification asymmetry. Only plcc-ng runs the full chec
 Correction to the note above: in plcc-ng the lock test is in tests/bats/commands/shared-clones.bats (bin/tests/shared-clones.bats in languages-ng and plcc-ng-demo).
 
 2026-12-19, from CR-1030's review: postCreateCommand runs bin/install/backlog.bash inside the 'if shared-clones.bash; then ...' branch with no fallback. Offline with the volumes already filled (a rebuild, or another ourPLCC container cloned them first), shared-clones succeeds but npm cannot install backlog, so postCreateCommand fails and skips postStart and postAttach, including the SSH socket removal. Present on plcc-ng's pushed cr-1027 (f189fbef). plcc-devcontainer fixed it in 06f99741: wrap the step as { backlog.bash || echo 'postCreateCommand: backlog install failed. Once online, rerun bin/install/backlog.bash' >&2; }, and CONTRIBUTING says to rerun just that script.
+
+Correction to the note above: the fix is in plcc-ng-devcontainer (CR-1030), not 'plcc-devcontainer'.
 <!-- SECTION:NOTES:END -->
