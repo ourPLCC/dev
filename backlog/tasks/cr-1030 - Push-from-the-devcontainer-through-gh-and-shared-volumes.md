@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@stoney'
 created_date: '2026-10-13 13:54'
-updated_date: '2026-12-19 17:57'
+updated_date: '2026-12-19 17:58'
 labels: []
 dependencies:
   - CR-1026
@@ -53,4 +53,6 @@ Nobody can push from inside plcc-ng-devcontainer's devcontainer, so every push h
 2026-12-19: branch pushed by the maintainer; PR https://github.com/ourPLCC/plcc-ng-devcontainer/pull/22 at 06f99741 (opened as ready for review, not draft). Merge only in the cutover, after dev's step 3. Next: address review comments if any; AC 6 smoke test after the cutover, in a rebuilt container.
 
 2026-12-19: PR #22 converted to draft by the maintainer; no review comments yet. Parked until the cutover.
+
+2026-12-19: PR #22's CI passed (changes, test-feature, both builds skipped their image steps, ci-gate success). Copilot's review check has no conclusion and no comments yet.
 <!-- SECTION:NOTES:END -->
