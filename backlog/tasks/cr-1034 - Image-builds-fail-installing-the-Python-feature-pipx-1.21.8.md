@@ -1,11 +1,11 @@
 ---
 id: CR-1034
 title: Image builds fail installing the Python feature (pipx 1.21.8)
-status: In Progress
+status: Done
 assignee:
   - '@stoney'
 created_date: '2026-12-18 21:08'
-updated_date: '2026-12-19 17:22'
+updated_date: '2026-12-19 17:32'
 labels: []
 dependencies: []
 type: fix
@@ -42,4 +42,12 @@ Correction to the note above: the commit is c35b291f, not 'ff'.
 2026-12-19: Release run on fbe44724 succeeded in every job (plan, 4 builds on amd64 and arm64, release, publish-images x2, publish-feature) and published v2.0.5 (GitHub release 13:03 UTC). ghcr: plcc-ng and plcc-ng-full 2.0.5, 2.0, 2 and latest all point at one new index each (amd64, arm64, plus an 'unknown' attestation entry). Feature stays 1.0.5 (unchanged, so nothing new to publish). For triage at close, found while checking: v2.0.4 (2026-10-08, 'update plcc-ng to 2.0.4') was tagged and its CHANGELOG committed, but run 37811425126 skipped publish-images and no GitHub release v2.0.4 exists, so 2.0.4 images were never published. 2.0.5 is built from main and so carries that plcc-ng 2.0.4 update. Cause unknown (job logs need auth): the release job succeeded but publish-images' condition (release.outputs.published == 'true') was false. Today's release published normally.
 
 2026-12-19, cause of the missing 2.0.4 found (run 37811425126): attempt 1's release job failed at 17:02 UTC after semantic-release had pushed the 2.0.4 CHANGELOG commit and tag (17:01:49), so no GitHub release and publish-images skipped. Attempt 2 (re-run, 17:31) used the run's original SHA, saw 'local branch main is behind the remote one', published nothing, and turned the run green, hiding the failure. Why attempt 1 failed is unknown (its log not read; same week as the CR-1023..1026 protections work; today's release worked). For triage: re-running a release job after semantic-release has pushed a tag is a silent no-op; the maintainer guide does not say so or how to recover by hand.
+
+2026-12-19: triage at close: the re-run warning became CR-1035 (docs). The 2.0.4 cause hunt was dropped: 2.0.5 shipped everything 2.0.4 had.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Neither image could be built: the Python feature both images pinned (1.8.0) installs the newest pipx while /usr/local/py-utils is group-writable, and pipx 1.21.8 refuses a home another account can change. Upgraded the Python feature to 1.8.2 in both image lock files (nothing else changed); 1.8.2 keeps that directory owned by root while pipx runs. Verified with local builds (smoke tests 10/10 and 12/12, both with pipx 1.21.8), PR #20's CI, and the release: merged as fbe44724, released as v2.0.5, with both images under 2.0.5, 2.0, 2 and latest. Found along the way: v2.0.4 (October) was tagged but never published, because a re-run of its failed release job silently did nothing; 2.0.5 supersedes it, and the missing warning is CR-1035.
+<!-- SECTION:FINAL_SUMMARY:END -->
