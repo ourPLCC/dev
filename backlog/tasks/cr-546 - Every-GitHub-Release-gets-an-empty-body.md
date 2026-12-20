@@ -1,11 +1,11 @@
 ---
 id: CR-546
 title: Every GitHub Release gets an empty body
-status: In Progress
+status: Done
 assignee:
   - '@StoneyJackson'
 created_date: '2026-08-13'
-updated_date: '2026-10-12 12:31'
+updated_date: '2026-12-18 19:25'
 labels: []
 dependencies: []
 type: chore
@@ -106,5 +106,17 @@ Migrated from languages-ng #046.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The first GitHub Release cut after PR #12 merged has a non-empty body, grouped by conventionalcommits types.
+- [x] #1 The first GitHub Release cut after PR #12 merged has a non-empty body, grouped by conventionalcommits types.
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Verification found a second defect: the first release run after adding release-notes-generator failed in generateNotes with 'Missing helper', because conventional-changelog-conventionalcommits@10 needs conventional-changelog-writer@9 while semantic-release@25's release-notes-generator@14 loads writer@8. Fixed by pinning the preset in .github/workflows/release.yaml (PR #25, merge 4238c99).
+<!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Added release-notes-generator to .releaserc.yaml (PR #12) and pinned the changelog preset to the writer it loads (PR #25). Verified by v1.0.1 (2026-11-10), the first release cut since PR #12: its body lists the three type1 fixes under Bug Fixes, grouped by conventionalcommits types.
+<!-- SECTION:FINAL_SUMMARY:END -->
