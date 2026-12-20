@@ -13,6 +13,7 @@ from pathlib import Path
 from migrate import drivers, plcc_ng
 
 ID_RE = re.compile(r"^id: (\S+)$", re.MULTILINE)
+CHECK = Path(__file__).resolve().parents[1] / "bin" / "check.py"
 
 
 def _frontmatter_id(text):
@@ -62,8 +63,8 @@ def verify(repo_root, tracker_root, triage, driver=plcc_ng):
     doctor = _backlog(tracker_root, "doctor")
     if doctor.returncode != 0:
         errors.append(f"backlog doctor failed:\n{doctor.stdout}{doctor.stderr}")
-    check = subprocess.run([sys.executable, str(tracker_root / "bin" / "check.py"),
-                            "--root", str(tracker_root)], capture_output=True, text=True)
+    check = subprocess.run([sys.executable, str(CHECK), "--root", str(tracker_root)],
+                           capture_output=True, text=True)
     if check.returncode != 0:
         errors.append(f"bin/check.py failed:\n{check.stderr}")
     if hasattr(driver, "unresolved_references"):

@@ -13,7 +13,7 @@ from unittest import mock
 from migrate import languages_ng, plcc_ng, verify
 from migrate.emit import render_task
 
-TRACKER = Path(__file__).resolve().parents[2]
+TRACKER = Path(__file__).resolve().parent / "fixtures" / "tracker"
 HAS_BACKLOG = shutil.which("backlog") is not None
 
 
@@ -29,9 +29,8 @@ class VerifyTest(unittest.TestCase):
         (issues / "160-race.md").write_text("# 160 - Race\n\n**Type:** fix\n**Date:** 2026-07-01\n\n## Description\n\nR.\n")
         (issues / "170-idea.md").write_text("# 170 - Idea\n\n**Type:** feat\n**Date:** 2026-07-02\n\n## Description\n\nI.\n")
         self.tracker.mkdir()
-        for name in ("backlog", "bin"):
-            shutil.copytree(TRACKER / name, self.tracker / name,
-                            ignore=shutil.ignore_patterns("tasks", "completed", "drafts", "archive"))
+        shutil.copytree(TRACKER / "backlog", self.tracker / "backlog",
+                        ignore=shutil.ignore_patterns("tasks", "completed", "drafts", "archive"))
         for folder in ("tasks", "completed", "drafts"):
             (self.tracker / "backlog" / folder).mkdir(exist_ok=True)
         shutil.copy(TRACKER / "backlog" / "completed" / "cr-999 - Tracker-begins-here.md",
@@ -114,9 +113,8 @@ class LanguagesNgVerifyTest(unittest.TestCase):
         (issues / "031-disk.md").write_text(front.format("test", "") +
                                             "# 031 - Disk\n\n## Description\n\nUnlike #187.\n")
         self.tracker.mkdir()
-        for name in ("backlog", "bin"):
-            shutil.copytree(TRACKER / name, self.tracker / name,
-                            ignore=shutil.ignore_patterns("tasks", "completed", "drafts", "archive"))
+        shutil.copytree(TRACKER / "backlog", self.tracker / "backlog",
+                        ignore=shutil.ignore_patterns("tasks", "completed", "drafts", "archive"))
         for folder in ("tasks", "completed", "drafts"):
             (self.tracker / "backlog" / folder).mkdir(exist_ok=True)
         shutil.copy(TRACKER / "backlog" / "completed" / "cr-999 - Tracker-begins-here.md",
