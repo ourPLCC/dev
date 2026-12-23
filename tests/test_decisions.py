@@ -203,7 +203,8 @@ class HealthCheckTest(unittest.TestCase):
 
 NOW = datetime(2026, 12, 23, 14, 17, tzinfo=timezone.utc)
 DESCRIPTION = ("Every ourPLCC issue that needs decisions, and whether the leads have approved it. "
-               "How this works: see the README below. "
+               "How this works: see the README in Project details "
+               "(https://github.com/orgs/ourPLCC/projects/2?pane=info). "
                "Last checked by ourPLCC Decisions bot: 2026-12-23 14:17 UTC")
 
 

@@ -107,9 +107,12 @@ job checks that every covered repo has both (see "Health checks").
    job owns the whole short description and rewrites it each run as a
    fixed sentence (today's description) followed by the line:
    `Every ourPLCC issue that needs decisions, and whether the leads have
-   approved it. How this works: see the README below. Last checked by ourPLCC
-   Decisions bot: YYYY-MM-DD HH:MM UTC`. The short description is plain text,
-   so the README is pointed to in words rather than linked.
+   approved it. How this works: see the README in Project details
+   (https://github.com/orgs/ourPLCC/projects/2?pane=info). Last checked by
+   ourPLCC Decisions bot: YYYY-MM-DD HH:MM UTC`. The short description is
+   plain text and a URL in it is not clickable, so it names the panel in
+   words, for anyone reading the description outside that panel, and gives
+   the panel's URL to copy.
    The fixed sentence lives in the script, so a hand edit to the description
    is overwritten within the hour; change it in the script instead. It is
    written whenever the run gets this far, including when a health check
