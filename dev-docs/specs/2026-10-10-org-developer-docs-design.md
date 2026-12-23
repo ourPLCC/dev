@@ -110,14 +110,15 @@ Design decisions live in specs and are found by searching them. A spec
 records decisions at the time it was written, so later specs may override
 it, wholly or in part.
 
-- **A merged spec is frozen.** It changes only on its own branch, during its
-  implementation, when the course changes.
+- **A spec is frozen once its implementation is done**, when every CR that
+  implements it is `Done`. Until then, a problem that work in any repo finds
+  with its design is fixed in the spec itself, not by a new spec.
 - **A newer spec declares what it overrides** in a `## Supersedes` section
   that links each older spec and states the scope: entirely, or which parts.
 - **No forward links.** Older specs do not get "superseded by" banners. To
   check whether a spec still holds, search both the repo's and `dev`'s
   `dev-docs/specs/` for its filename. Banners already in place stay; removing
-  them would be an edit to a merged spec.
+  them would be an edit to a frozen spec.
 
 ## Agent instructions
 
