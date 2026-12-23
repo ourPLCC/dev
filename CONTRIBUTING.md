@@ -49,6 +49,15 @@ guide — filing, statuses, IDs, references, checks — is
   [dev-docs/specs/](dev-docs/specs/); the work is still one CR per repo, and
   each CR references that spec.
 - Specs do not cite CRs; the CR references the spec.
+- A spec is frozen once its implementation is done: every CR that implements
+  it is `Done`. Until then, when work in any repo finds a problem with its
+  design, fix the spec itself rather than writing a new one.
+- A newer spec that overrides an older one says so in a `## Supersedes`
+  section, linking each spec it overrides and stating the scope: entirely, or
+  which parts.
+- Specs carry no forward "superseded by" links. Before relying on a spec,
+  search both the repo's `dev-docs/specs/` and this repo's for its filename;
+  a spec that supersedes it names it there. Banners already in place stay.
 
 ## Branches and commits
 
