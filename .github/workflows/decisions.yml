@@ -1,0 +1,38 @@
+name: decisions
+
+# Keep the ourPLCC Decisions project complete: see
+# dev-docs/specs/2026-12-23-decisions-project-automation-design.md.
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: decisions
+  cancel-in-progress: false
+
+jobs:
+  decisions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/create-github-app-token@v3
+        id: app-token
+        with:
+          app-id: ${{ secrets.DECISIONS_APP_ID }}
+          private-key: ${{ secrets.DECISIONS_APP_PRIVATE_KEY }}
+          owner: ourPLCC
+          # Narrower than the App itself may be: the job never writes issues.
+          permission-organization-projects: write
+          permission-issues: read
+      - name: Add missing issues and check the setup
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+        run: python3 bin/decisions.py
