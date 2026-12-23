@@ -203,7 +203,7 @@ proposal decides them as a group.
 - **The org guide** (`CONTRIBUTING.md`, "Tracking work") says issues are opened
   "on the relevant code repo". It changes to say that issues about how the org
   works go to `dev`.
-- **The project's README** on GitHub (in the project's **Project details** panel, opened by the button left of the "…" menu at the top right,; empty
+- **The project's README** on GitHub (in the project's **Project details** panel, opened by the button left of the "…" menu at the top right; empty
   as of 2026-12-23) gains: don't remove
   items from the project, change the issue instead; the meaning of
   `no-approval-needed`; adding an outside pull request by hand; and what the
