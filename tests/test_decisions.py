@@ -1,8 +1,14 @@
 import importlib.util
 import io
 import json
+import os
+import subprocess
+import sys
+import tempfile
 import unittest
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parent.parent
 _spec = importlib.util.spec_from_file_location("decisions", ROOT / "bin" / "decisions.py")
@@ -124,7 +130,7 @@ class DecisionsApiTest(unittest.TestCase):
     def test_add_items_adds_each_issue(self):
         api = FakeApi()
         issues = [decisions.Issue("I1", url("plcc", 1)), decisions.Issue("I2", url("plcc", 2))]
-        self.assertEqual(decisions.add_items(api, "P", issues), [])
+        self.assertEqual(decisions.add_items(api, "P", issues), (issues, []))
         self.assertEqual(api.mutations, [("add", {"projectId": "P", "contentId": "I1"}),
                                          ("add", {"projectId": "P", "contentId": "I2"})])
 
@@ -133,7 +139,7 @@ class DecisionsApiTest(unittest.TestCase):
         api.fail_content["I1"] = "gone"
         issues = [decisions.Issue("I1", url("plcc", 1)), decisions.Issue("I2", url("plcc", 2))]
         self.assertEqual(decisions.add_items(api, "P", issues),
-                         [f"could not add {url('plcc', 1)}: gone"])
+                         ([issues[1]], [f"could not add {url('plcc', 1)}: gone"]))
         self.assertEqual([m[1]["contentId"] for m in api.mutations], ["I1", "I2"])
 
 
@@ -187,6 +193,102 @@ class HealthCheckTest(unittest.TestCase):
                          [f"{url('plccp', 3)} is open in an archived repo"])
         self.assertEqual(api.calls[0][1]["q"],
                          "org:ourPLCC is:issue is:open archived:true project:ourPLCC/2")
+
+
+NOW = datetime(2026, 12, 23, 14, 17, tzinfo=timezone.utc)
+DESCRIPTION = ("Every ourPLCC issue that needs decisions, and whether the leads have approved it. "
+               "How this works: see the README below. "
+               "Last checked by ourPLCC Decisions bot: 2026-12-23 14:17 UTC")
+
+
+class RunTest(unittest.TestCase):
+    def api(self, *, missing=(), repos=(repo("plcc-ng", labels=BOTH),), stuck=()):
+        api = FakeApi()
+        api.on("project", {"organization": {"projectV2": {"id": "P"}}})
+        api.on("search:" + decisions.MISSING_QUERY, search_page(*missing))
+        api.on("repositories", repos_page(*repos))
+        api.on("search:" + decisions.STUCK_QUERY, search_page(*stuck))
+        return api
+
+    def run_(self, api, dry_run=False):
+        out = io.StringIO()
+        status = decisions.run(api, dry_run=dry_run, now=NOW, out=out)
+        return status, out.getvalue()
+
+    def test_description_text(self):
+        self.assertEqual(decisions.description(NOW), DESCRIPTION)
+
+    def test_description_converts_to_utc(self):
+        eastern = timezone(timedelta(hours=-5))
+        self.assertTrue(decisions.description(datetime(2026, 12, 23, 9, 17, tzinfo=eastern))
+                        .endswith("2026-12-23 14:17 UTC"))
+
+    def test_run_adds_then_sets_description_and_returns_0(self):
+        api = self.api(missing=[("I1", url("plcc", 1))])
+        status, out = self.run_(api)
+        self.assertEqual(status, 0)
+        self.assertEqual(api.mutations, [
+            ("add", {"projectId": "P", "contentId": "I1"}),
+            ("update", {"projectId": "P", "shortDescription": DESCRIPTION})])
+        self.assertIn("## Added 1 issues", out)
+        self.assertIn(f"- {url('plcc', 1)}", out)
+        self.assertNotIn("## Findings", out)
+
+    def test_run_with_findings_still_sets_description_and_returns_1(self):
+        api = self.api(repos=[repo("languages", labels=("approved",))])
+        status, out = self.run_(api)
+        self.assertEqual(status, 1)
+        self.assertEqual(api.mutations[-1][0], "update")
+        self.assertIn("## Findings", out)
+        self.assertIn("- languages is missing the no-approval-needed label", out)
+
+    def test_run_add_failure_is_a_finding(self):
+        api = self.api(missing=[("I1", url("plcc", 1))])
+        api.fail_content["I1"] = "gone"
+        status, out = self.run_(api)
+        self.assertEqual(status, 1)
+        self.assertIn(f"- could not add {url('plcc', 1)}: gone", out)
+        self.assertIn("## Added 0 issues", out)
+        self.assertNotIn(f"\n- {url('plcc', 1)}\n", out)
+
+    def test_dry_run_writes_nothing(self):
+        api = self.api(missing=[("I1", url("plcc", 1))], stuck=[("I3", url("plccp", 3))])
+        status, out = self.run_(api, dry_run=True)
+        self.assertEqual(status, 1)
+        self.assertEqual(api.mutations, [])
+        self.assertIn("## Would add 1 issues", out)
+        self.assertIn("## Would set the description", out)
+        self.assertIn(DESCRIPTION, out)
+
+    def test_error_before_description_leaves_it_alone(self):
+        api = self.api()
+        api.responses["repositories"] = [decisions.GraphQLError("boom")]
+        with self.assertRaises(decisions.GraphQLError):
+            self.run_(api)
+        self.assertNotIn("update", [kind for kind, _ in api.mutations])
+
+    def test_main_without_token_exits_2(self):
+        env = {k: v for k, v in os.environ.items() if k != "GH_TOKEN"}
+        result = subprocess.run([sys.executable, str(ROOT / "bin" / "decisions.py"), "--dry-run"],
+                                env=env, capture_output=True, text=True)
+        self.assertEqual(result.returncode, 2)
+        self.assertEqual(result.stderr, "decisions.py: GH_TOKEN is not set\n")
+
+    def test_main_appends_to_the_step_summary(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            summary = Path(tmp) / "summary.md"
+            summary.write_text("before\n")
+            api = self.api()
+            stdout = io.StringIO()
+            with mock.patch.dict(os.environ, {"GH_TOKEN": "t", "GITHUB_STEP_SUMMARY": str(summary)}), \
+                    mock.patch.object(decisions, "graphql", lambda token, q, v=None: api(q, v)), \
+                    mock.patch("sys.stdout", stdout):
+                status = decisions.main(["--dry-run"])
+            self.assertEqual(status, 0)
+            text = summary.read_text()
+            self.assertTrue(text.startswith("before\n"))
+            self.assertIn("## Would set the description", text)
+            self.assertEqual(text[len("before\n"):], stdout.getvalue())
 
 
 if __name__ == "__main__":
