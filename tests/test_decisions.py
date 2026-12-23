@@ -137,5 +137,57 @@ class DecisionsApiTest(unittest.TestCase):
         self.assertEqual([m[1]["contentId"] for m in api.mutations], ["I1", "I2"])
 
 
+def repo(name, *, labels=(), archived=False, issues=True):
+    return {"name": name, "isArchived": archived, "hasIssuesEnabled": issues,
+            "approved": {"id": "L1"} if "approved" in labels else None,
+            "exempt": {"id": "L2"} if "no-approval-needed" in labels else None}
+
+
+def repos_page(*repos, cursor=None):
+    return {"organization": {"repositories": {
+        "pageInfo": {"hasNextPage": cursor is not None, "endCursor": cursor},
+        "nodes": list(repos)}}}
+
+
+BOTH = ("approved", "no-approval-needed")
+
+
+class HealthCheckTest(unittest.TestCase):
+    def test_reports_each_missing_label(self):
+        api = FakeApi()
+        api.on("repositories", repos_page(repo("languages")))
+        self.assertEqual(decisions.missing_labels(api),
+                         ["languages is missing the approved label",
+                          "languages is missing the no-approval-needed label"])
+
+    def test_repo_with_both_labels_is_clean(self):
+        api = FakeApi()
+        api.on("repositories", repos_page(repo("plcc-ng", labels=BOTH)))
+        self.assertEqual(decisions.missing_labels(api), [])
+
+    def test_ignores_archived_and_issues_off_repos(self):
+        api = FakeApi()
+        api.on("repositories", repos_page(repo("plccp", archived=True), repo("dev", issues=False)))
+        self.assertEqual(decisions.missing_labels(api), [])
+
+    def test_repositories_follow_pages(self):
+        api = FakeApi()
+        api.on("repositories",
+               repos_page(repo("plcc", labels=("no-approval-needed",)), cursor="c1"),
+               repos_page(repo("languages", labels=("no-approval-needed",))))
+        self.assertEqual(decisions.missing_labels(api),
+                         ["languages is missing the approved label",
+                          "plcc is missing the approved label"])
+        self.assertEqual(api.calls[1][1]["after"], "c1")
+
+    def test_stuck_in_archived(self):
+        api = FakeApi()
+        api.on("search:" + decisions.STUCK_QUERY, search_page(("I3", url("plccp", 3))))
+        self.assertEqual(decisions.stuck_in_archived(api),
+                         [f"{url('plccp', 3)} is open in an archived repo"])
+        self.assertEqual(api.calls[0][1]["q"],
+                         "org:ourPLCC is:issue is:open archived:true project:ourPLCC/2")
+
+
 if __name__ == "__main__":
     unittest.main()

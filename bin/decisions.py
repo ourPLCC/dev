@@ -59,6 +59,24 @@ mutation($projectId: ID!, $contentId: ID!) {
 }"""
 
 
+REPOS_QUERY = """
+query($org: String!, $after: String) {
+  organization(login: $org) {
+    repositories(first: 100, after: $after) {
+      pageInfo { hasNextPage endCursor }
+      nodes {
+        name isArchived hasIssuesEnabled
+        approved: label(name: "approved") { id }
+        exempt: label(name: "no-approval-needed") { id }
+      }
+    }
+  }
+}"""
+
+# The alias REPOS_QUERY gives each of LABELS.
+LABEL_ALIASES = {"approved": "approved", "no-approval-needed": "exempt"}
+
+
 def project_id(api):
     data = api(PROJECT_QUERY, {"org": ORG, "number": PROJECT_NUMBER})
     return data["organization"]["projectV2"]["id"]
@@ -73,6 +91,30 @@ def search_issues(api, query):
         if not page["pageInfo"]["hasNextPage"]:
             return issues
         after = page["pageInfo"]["endCursor"]
+
+
+def missing_labels(api):
+    """A finding for each decision label missing from a covered repo."""
+    repos, after = [], None
+    while True:
+        page = api(REPOS_QUERY, {"org": ORG, "after": after})["organization"]["repositories"]
+        repos += page["nodes"]
+        if not page["pageInfo"]["hasNextPage"]:
+            break
+        after = page["pageInfo"]["endCursor"]
+    findings = []
+    for repo in sorted(repos, key=lambda r: r["name"]):
+        if repo["isArchived"] or not repo["hasIssuesEnabled"]:
+            continue
+        findings += [f"{repo['name']} is missing the {label} label"
+                     for label in LABELS if not repo[LABEL_ALIASES[label]]]
+    return findings
+
+
+def stuck_in_archived(api):
+    """A finding for each open issue on the project from an archived repo."""
+    return [f"{issue.url} is open in an archived repo"
+            for issue in search_issues(api, STUCK_QUERY)]
 
 
 def add_items(api, project, issues):
