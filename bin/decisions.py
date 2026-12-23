@@ -22,7 +22,8 @@ STUCK_QUERY = f"org:{ORG} is:issue is:open archived:true project:{ORG}/{PROJECT_
 GRAPHQL_URL = "https://api.github.com/graphql"
 TIMEOUT_SECONDS = 30
 DESCRIPTION = ("Every ourPLCC issue that needs decisions, and whether the leads have approved it. "
-               "How this works: see the README below. "
+               "How this works: see the README in Project details "
+               f"(https://github.com/orgs/{ORG}/projects/{PROJECT_NUMBER}?pane=info). "
                "Last checked by ourPLCC Decisions bot: {:%Y-%m-%d %H:%M} UTC")
 
 Issue = collections.namedtuple("Issue", "id url")
