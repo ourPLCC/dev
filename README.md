@@ -8,7 +8,8 @@ course-materials-ng, is
 [ourPLCC/change-requests](https://github.com/ourPLCC/change-requests).
 
 **Reporting a problem or suggesting an idea?** Open a GitHub issue on the
-relevant code repository instead. GitHub Issues are where humans talk to us;
+relevant code repository instead, or here if it is about how we work
+(process, tooling, the tracker, the developer guide). GitHub Issues are where humans talk to us;
 the tracker is where maintainers track the resulting work.
 
 **Start with [CONTRIBUTING.md](CONTRIBUTING.md)**, the developer guide.

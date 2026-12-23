@@ -38,8 +38,8 @@ this guide wins.
   fixed folder name; we call them change requests).
 - **Draft:** an idea we have not committed to. ID `DRAFT-N` (a separate,
   recycled sequence). Not on the board or in `task list`.
-- **GitHub issue:** a conversation with a human on a code repo. Not tracked
-  work.
+- **GitHub issue:** a conversation with a human on a code repo, or on `dev`
+  for how we work. Not tracked work.
 
 ## Filing
 

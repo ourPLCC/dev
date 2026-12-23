@@ -14,7 +14,8 @@ Repo docs link to this guide rather than restating it, even to agree with it.
 
 - **GitHub issues** are conversations with people outside the team. Anyone
   reports a problem or suggests an idea by opening an issue on the relevant
-  code repo.
+  code repo; an issue about how we work (process, tooling, the tracker, this
+  guide) goes on `dev`.
 - **Change requests (CRs)** are the work we commit to, tracked centrally in
   [ourPLCC/change-requests](https://github.com/ourPLCC/change-requests) with
   [Backlog.md](https://github.com/MrLesk/Backlog.md). A CR is
