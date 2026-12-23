@@ -81,8 +81,9 @@ class DecisionsApiTest(unittest.TestCase):
     def fake_urlopen(self, body):
         self.requests = []
 
-        def urlopen(request):
+        def urlopen(request, **kwargs):
             self.requests.append(request)
+            self.urlopen_kwargs = kwargs
             return FakeResponse(json.dumps(body).encode())
 
         return urlopen
@@ -94,6 +95,11 @@ class DecisionsApiTest(unittest.TestCase):
         self.assertEqual(request.full_url, "https://api.github.com/graphql")
         self.assertEqual(request.get_header("Authorization"), "Bearer t")
         self.assertEqual(json.loads(request.data), {"query": "{ x }", "variables": {}})
+
+    def test_graphql_sets_a_timeout(self):
+        urlopen = self.fake_urlopen({"data": {"x": 1}})
+        decisions.graphql("t", "{ x }", urlopen=urlopen)
+        self.assertEqual(self.urlopen_kwargs.get("timeout"), 30)
 
     def test_graphql_raises_on_errors_with_200(self):
         urlopen = self.fake_urlopen(

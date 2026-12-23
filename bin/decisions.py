@@ -20,6 +20,7 @@ LABELS = ("approved", "no-approval-needed")
 MISSING_QUERY = f"org:{ORG} is:issue is:open archived:false -project:{ORG}/{PROJECT_NUMBER}"
 STUCK_QUERY = f"org:{ORG} is:issue is:open archived:true project:{ORG}/{PROJECT_NUMBER}"
 GRAPHQL_URL = "https://api.github.com/graphql"
+TIMEOUT_SECONDS = 30
 DESCRIPTION = ("Every ourPLCC issue that needs decisions, and whether the leads have approved it. "
                "How this works: see the README below. "
                "Last checked by ourPLCC Decisions bot: {:%Y-%m-%d %H:%M} UTC")
@@ -39,7 +40,7 @@ def graphql(token, query, variables=None, *, urlopen=urllib.request.urlopen):
         headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"},
         method="POST",
     )
-    with urlopen(request) as response:
+    with urlopen(request, timeout=TIMEOUT_SECONDS) as response:
         body = json.load(response)
     if body.get("errors"):
         raise GraphQLError("; ".join(e.get("message", str(e)) for e in body["errors"]))
